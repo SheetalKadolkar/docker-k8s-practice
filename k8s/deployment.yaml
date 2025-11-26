@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: web
+          image: docker-k8s-practice/web:1.0
+          ports:
+            - containerPort: 5000
+          env:
+            - name: NAME
+              value: "K8sUser"
+            - name: EXTRA
+              valueFrom:
+                configMapKeyRef:
+                  name: web-config
+                  key: EXTRA
+            - name: GREETING
+              valueFrom:
+                configMapKeyRef:
+                  name: web-config
+                  key: GREETING
+            - name: SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: web-secret
+                  key: SECRET_KEY

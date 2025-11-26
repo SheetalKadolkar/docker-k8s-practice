@@ -1,0 +1,105 @@
+# Docker & Kubernetes Practice Project
+
+## Project Overview
+This project is a hands-on practice for learning Docker and Kubernetes using a simple Python Flask app.  
+It covers:
+
+- Containerizing apps using Docker
+- Running apps with docker-compose locally
+- Deploying apps to Kubernetes using Minikube
+- Using Deployments, Services, ConfigMaps, and Secrets
+- Accessing apps using NodePort and port-forwarding
+- Scaling, rolling updates, and troubleshooting
+
+---
+
+## Folder Structure
+
+docker-k8s-practice/
+├─ app/
+│ ├─ app.py
+│ ├─ requirements.txt
+│ └─ Dockerfile
+├─ docker-compose.yml
+├─ k8s/
+│ ├─ deployment.yaml
+│ ├─ service.yaml
+│ ├─ configmap.yaml
+│ └─ secret.yaml
+└─ README.md
+
+yaml
+Copy code
+
+---
+
+## Key Commands
+
+### Docker
+```bash
+# Build image
+docker build -t docker-k8s-practice/web:1.0 ./app
+
+# Run container locally
+docker run -p 5000:5000 docker-k8s-practice/web:1.0
+
+# List images
+docker images
+Docker Compose
+bash
+Copy code
+docker-compose up --build
+docker-compose down
+Minikube & Kubernetes
+bash
+Copy code
+# Start Minikube
+minikube start
+
+# Build image inside Minikube
+minikube image build -t docker-k8s-practice/web:1.0 ./app
+
+# Apply all Kubernetes manifests
+kubectl apply -f k8s/
+
+# Check pods and services
+kubectl get pods
+kubectl get svc
+
+# Port-forward to access app
+kubectl port-forward svc/web-service 5000:5000
+# Open in browser: http://localhost:5000
+
+# Scale deployment
+kubectl scale deployment/web-deployment --replicas=4
+
+# Rolling update
+kubectl set image deployment/web-deployment web=docker-k8s-practice/web:2.0
+kubectl rollout status deployment/web-deployment
+
+# Rollback
+kubectl rollout undo deployment/web-deployment
+
+# View pod logs
+kubectl logs <pod-name>
+
+# Exec into pod
+kubectl exec -it <pod-name> -- /bin/sh
+Notes / Concepts Learned
+Docker: Containerizing apps, Dockerfile structure, running images locally
+
+docker-compose: Local multi-service orchestration
+
+Minikube: Local Kubernetes cluster
+
+Deployment: Pods, replicas, rolling updates
+
+Service: Exposing pods via NodePort / ClusterIP
+
+ConfigMap / Secret: Managing app configuration and sensitive data
+
+Port-forwarding: Access pods locally if NodePort networking is blocked
+
+Scaling & Updates: Zero-downtime deployment strategies
+
+Troubleshooting: ImagePullBackOff, pod logs, service errors

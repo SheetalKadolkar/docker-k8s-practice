@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-config
+data:
+  EXTRA: "This value comes from ConfigMap"
+  GREETING: "Hello from ConfigMap"

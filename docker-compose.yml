@@ -1,0 +1,10 @@
+version: "3.8"
+services:
+  web:
+    build: ./app
+    image: docker-k8s-practice/web:local
+    ports:
+      - "5000:5000"
+    environment:
+      - GREETING=Hi from docker-compose
+      - NAME=ComposeUser
